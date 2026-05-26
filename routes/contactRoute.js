@@ -6,6 +6,6 @@ const route=express.Router()
 
 route.post("/message",createContact)
 route.get("/viewall",getContacts)
-route.delete("/delete",deleteContact)
+route.delete("/delete/:id",deleteContact)
 
 export default route
