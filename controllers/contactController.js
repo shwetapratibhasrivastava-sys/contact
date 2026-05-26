@@ -28,6 +28,7 @@ export const getContacts = async (req, res) => {
     const contacts = await Contact.find()
     res.json({
       data: contacts,
+      message:"Contact fetched successfully"
     });
 
   } catch (error) {
