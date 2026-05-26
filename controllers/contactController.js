@@ -9,9 +9,16 @@ try {
         })
     }
 
+    const enquiry=await Contact.findOne({email})
+    if(enquiry){
+      return res.json({
+        message:"You already contacted us.Soon we'll reach to you...."
+      })
+    }
+
     const contact=await Contact.create({name,email,phone,message})
     res.json({
-        message:"Conatct form submitted successfully",
+        message:"Contact form submitted successfully",
         data:contact
     })
 } catch (error) {
@@ -27,8 +34,9 @@ export const getContacts = async (req, res) => {
   try {
     const contacts = await Contact.find()
     res.json({
-      data: contacts,
-      message:"Contact fetched successfully"
+       message:"Contact fetched successfully",
+      data: contacts
+     
     });
 
   } catch (error) {

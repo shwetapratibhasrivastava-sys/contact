@@ -3,8 +3,10 @@ import { createContact, deleteContact, getContacts } from "../controllers/contac
 
 
 const route=express.Router()
-
+//client
 route.post("/message",createContact)
+
+//admin
 route.get("/viewall",getContacts)
 route.delete("/delete/:id",deleteContact)
 
